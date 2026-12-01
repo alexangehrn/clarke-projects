@@ -26,6 +26,10 @@ Status keys: **Done** = implemented and verified · **Prod check** = implemented
 - **Portfolio (1 Dec 2026):** Ben’s set has 16 works: the 15 before plus Tuấn Andrew Nguyễn, Air Drop Anomaly, 2023 (photo: Dan Bradica Studio), added as no. 16 from the existing `works/nguyen-*` files. Desktop grid now 4×4. Instagram: the same six pictures as before.
 - **Ben’s files received (1 Dec 2026)** in `assets/images to use/` (the earlier copy is `assets/images to use 9Nov/`, both git- and deploy-ignored). Rebuilt as new web files: `works/baber-ladder-canvas` (canvas only), `works/hockney-paper-pool-sheet` (full sheet), `works/tillmans-elternbesuch` and `works/lawson-ivanpah` (now 1600px), `works/nguyen-air-drop`. Captions from the new file names: Bowers “Chandeliers of Interconnectedness (When women were birds; Quote used by permission of Terry Tempest Williams), 2022”; Warhol year 1984. Home order: Menchelli, PaJaMa, Frazier installation, Giorno, Shotz installation, Tillmans. Kept our corrections of the file names: Menchelli (not “Menchilli”), Struth “São Francisco de Xavier” (file: “Sao … Xaxier”), Johnson “Waverly” in quotation marks, Giorno and Tillmans “/”.
 
+### Update 1 Dec 2026 (later): the Siskind back on the home page
+- Ben asked to replace the home carousel with the Siskind, filling the right half like the portrait, title on hover. Done on `preview`: the whole photograph (not cropped) sits centred on a ground of its own sky grey (#DBDADC); caption "Aaron Siskind, Pleasures and Terrors of Levitation 37, 1953" on hover or tap. The carousel version is kept in `archive/site-carousel-2026-12-01/`.
+- **Licence (B5) is a blocker again:** the Siskind is shown scaled to half the screen (up to 1280px wide on large screens). The only file is 937px, so it is soft on large and high-resolution screens; ask the licensor for permission and a larger file (at least 2000px). If cropping to fill the half (like the portrait) is wanted, that needs the licensor's OK too.
+
 ## 2. What changed in this review and why
 
 | Area | Change | Status |
