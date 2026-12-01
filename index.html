@@ -777,13 +777,28 @@ button,.open{touch-action:manipulation}
   .ex-room{--eh:min(calc(var(--ph,100svh) - 200px),calc(100vw - 2 * var(--m)))}
   .ex-room .ex-work,.ex-room .ex-work.fit{width:min(100%,calc(var(--eh) * var(--r,1)))}
 }
-/* with the Calendly link set: Calendly fills the pop-up (it shows the event and Ben's name itself) */
-.cal-dlg.cal-live{width:min(780px,calc(100vw - 48px));height:min(780px,calc(100vh - 48px))}
-.cal-dlg.cal-live .cal-in{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
-.cal-dlg.cal-live .cal-side{display:none}
-.cal-dlg.cal-live .cal-main{padding:0}
-.cal-dlg.cal-live .cal-bar{grid-column:1;border-top:1px solid rgba(21,26,30,.12)}
-@media (max-width:700px){.cal-dlg.cal-live{width:100vw;height:100dvh}.cal-dlg.cal-live .cal-in{grid-template-rows:minmax(0,1fr) auto}.cal-dlg.cal-live .cal-main{margin-top:60px;border-top:1px solid rgba(21,26,30,.12)}}
+/* with the Calendly link: our panel on the left (on top on phones) in the site's type, Calendly's date and time picker
+   on the right with its own header hidden; the close cross has its own strip, so Calendly's corner ribbon never covers it */
+.cal-dlg.cal-live{width:min(1000px,calc(100vw - 48px));height:min(720px,calc(100vh - 48px))}
+.cal-dlg.cal-live .cal-in{grid-template-columns:300px minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) auto}
+.cal-dlg.cal-live .cal-side{grid-row:1 / span 3}
+.cal-dlg.cal-live .cal-main{grid-column:2;grid-row:2;padding:0}
+.cal-dlg.cal-live .cal-bar{grid-column:2;grid-row:3;border-top:1px solid rgba(21,26,30,.12)}
+.cal-dlg.cal-live .cal-x{top:6px;right:8px;background:none}
+.cal-facts,.cal-desc{display:none}
+.cal-live .cal-facts{display:grid;gap:10px;list-style:none;margin:14px 0 0;padding:16px 0 0;border-top:1px solid rgba(21,26,30,.15);font-size:14.5px;font-weight:300;color:var(--ink)}
+.cal-live .cal-facts li{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.cal-live .cal-facts svg{width:16px;height:16px;flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.2}
+.cal-live .cal-desc{display:block;margin-top:8px;font-size:15px;line-height:1.55}
+@media (max-width:700px){
+  .cal-dlg.cal-live{width:100vw;height:100dvh}
+  .cal-dlg.cal-live .cal-in{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto}
+  .cal-dlg.cal-live .cal-side{grid-row:1;padding:16px 64px 14px 20px;gap:2px}
+  .cal-dlg.cal-live .cal-side .kicker,.cal-live .cal-desc{display:none}
+  .cal-live .cal-facts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;padding-top:8px;font-size:13px}
+  .cal-dlg.cal-live .cal-main{grid-column:1;grid-row:2}
+  .cal-dlg.cal-live .cal-bar{grid-column:1;grid-row:3}
+}
 </style>
 </head>
 <body>
@@ -1170,7 +1185,7 @@ button,.open{touch-action:manipulation}
 </script>
 <dialog class="cal-dlg" id="cal-dlg" aria-labelledby="cal-h"><div class="cal-in">
 <button type="button" class="cal-x" data-cal-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 2.5l11 11M13.5 2.5l-11 11"/></svg></button>
-<div class="cal-side"><p class="kicker">Clarke Projects</p><h2 id="cal-h">Complimentary consultation</h2><p>Benjamin Clarke</p></div>
+<div class="cal-side"><p class="kicker">Clarke Projects</p><h2 id="cal-h">Complimentary consultation</h2><p>Benjamin Clarke</p><ul class="cal-facts"><li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.5 1.6"/></svg>30 minutes</li><li><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1.5" y="4" width="9" height="8"/><path d="M10.5 7l4-2.5v7l-4-2.5"/></svg>Video call, details sent on confirmation</li></ul><p class="cal-desc">Complimentary consultation to introduce ourselves and discuss potential projects.</p></div>
 <div class="cal-main" id="cal-main"><div class="cal-ph"><div class="cal-grid" aria-hidden="true"><span class="h">M</span><span class="h">T</span><span class="h">W</span><span class="h">T</span><span class="h">F</span><span class="h">S</span><span class="h">S</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span></div><p><b>[Calendly booking page]</b><br>The booking calendar opens here once the Calendly link is added.</p></div></div>
 <div class="cal-bar"><button type="button" class="cal-close" data-cal-close>Close</button></div></div></dialog>
 <script>
@@ -1183,7 +1198,7 @@ button,.open{touch-action:manipulation}
   var calMain=document.getElementById('cal-main'), calBack=null;
   var calOpen=function(src){calBack=src;
     if(calLink&&!calMain.querySelector('iframe')){var fr=document.createElement('iframe');fr.className='cal-frame';fr.title=document.getElementById('cal-h').textContent+' (Calendly)';
-      fr.src=calLink+(calLink.indexOf('?')<0?'?':'&')+'embed_domain='+encodeURIComponent(location.hostname)+'&embed_type=Inline&hide_gdpr_banner=1&background_color=ffffff&text_color=151a1e&primary_color=151a1e';
+      fr.src=calLink+(calLink.indexOf('?')<0?'?':'&')+'embed_domain='+encodeURIComponent(location.hostname)+'&embed_type=Inline&hide_gdpr_banner=1&hide_event_type_details=1&hide_landing_page_details=1&background_color=ffffff&text_color=151a1e&primary_color=151a1e';
       calMain.innerHTML='';calMain.appendChild(fr);calDlg.classList.add('cal-live');}
     calDlg.showModal();};
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cal]');if(t){e.preventDefault();calOpen(t);}});
