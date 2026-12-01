@@ -8,7 +8,7 @@ Status keys: **Done** = implemented and verified · **Prod check** = implemented
 
 | # | Blocker | Action | Status |
 |---|---|---|---|
-| B1 | Client has not chosen an option | Ben picks one; then follow §7 "Go live" | Owner |
+| B1 | Client has not chosen an option | Done 1 Dec 2026: Ben’s choices combined as Option 5L, now the home page (`index.html`) | Done |
 | B2 | Visible placeholders | Supply: contact email, phone, portrait photo credit, Special Projects captions (`[city, year]`), LinkedIn URL (link currently goes to linkedin.com). **Artwork captions: Ben reviews every caption in §5a and supplies the missing ones** (Charisse Pearlina Weston title and year; Alyson Shotz title and year) | Owner |
 | B3 | Privacy policy | Owner text in place (1 Nov 2026: sole proprietor, benjamin@clarkeprojects.com, 24-month enquiry retention). Still to do: set the effective date at publication; switch `ENQUIRY_TO` to Ben (the policy says only Benjamin has mailbox access; test enquiries currently go to Alexandra’s Gmail, delete them after testing); keep Vercel Firewall challenge/Bot Protection off unless the policy is updated (a challenge sets a cookie) | Owner |
 | B4 | Accessibility page details | Email set to benjamin@clarkeprojects.com and phone removed (9 Nov 2026); still to set: the review date in `/accessibility/` | Owner |
@@ -179,7 +179,7 @@ Not tested / still to do: a screen reader pass (VoiceOver on macOS and iOS: menu
 ## 7. Go live (when Ben has chosen)
 
 1. Fill all Owner items in §1.
-2. Make the chosen option the home page: copy `option-5X-scroll/index.html` to `index.html`, change `../assets/` to `assets/`, keep `/privacy/` and `/accessibility/`; delete the other option folders (they remain in git history and `archive/` if wanted).
+2. ~~Make the chosen option the home page~~ Done 1 Dec 2026: Option 5L is `index.html` (assets from `assets/`), all options and the options index are in `archive/`, `/option-…` redirects to `/`.
 3. Vercel → Domains: add `www.clarkeprojects.com` (primary) and `clarkeprojects.com` (redirect to www). At Squarespace DNS set the records Vercel shows (A for the apex, CNAME `www`). Leave the MX (Google) records untouched.
 4. Resend domain verification and `ENQUIRY_FROM` / `ENQUIRY_TO` (B7); redeploy.
 5. Firewall rate-limit rule "starts with /api/enquiry" (§3).

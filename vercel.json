@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": true,
+  "redirects": [
+    { "source": "/option-:rest(.*)", "destination": "/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
