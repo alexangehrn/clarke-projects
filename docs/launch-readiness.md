@@ -20,6 +20,7 @@ Status keys: **Done** = implemented and verified · **Prod check** = implemented
 ### Update 1 Dec 2026 (Ben’s reply)
 - **Permissions (B5):** Ben reports the green light from galleries and artists for all images (works are editioned and credited by artist and title; a courtesy line is optional). Keep his written confirmations on file.
 - **Favicon:** switched back to the CP monogram (`favicon.svg`/`.ico`, `favicon-192.png`, `apple-touch-icon.png`), so the Siskind licence no longer affects the icon. The Siskind still appears only in 5B.
+- **Calendly (B8), 1 Dec 2026:** link set in all options: https://calendly.com/benjamin-clarkeprojects/30min (“30 Minute Consultation for Prospective Clients”, Zoom, name + email + 1 question, no payment). The pop-up shows Calendly full width once the link is set; tested locally with the site’s CSP (no errors). Still to do: test a real booking on the live domain; optionally hide the “Powered by Calendly” ribbon (Calendly → Branding, paid plan); the privacy policy now names Zoom too.
 - **Calendly (B8):** Ben added Alexandra as admin on his paid plan. Still to do: accept the invite, create or pick the “Complimentary consultation” event (name and email only), set `calLink` in the chosen page. 5L already passes the site colours to Calendly (white background, ink text and buttons).
 - **Waiting for Ben’s updated files:** new dates and amended titles in the file names, and a smaller home selection. They are not in `assets/images to use/` yet; when they are, rebuild the images and captions.
 

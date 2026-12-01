@@ -777,6 +777,13 @@ button,.open{touch-action:manipulation}
   .ex-room{--eh:min(calc(var(--ph,100svh) - 200px),calc(100vw - 2 * var(--m)))}
   .ex-room .ex-work,.ex-room .ex-work.fit{width:min(100%,calc(var(--eh) * var(--r,1)))}
 }
+/* with the Calendly link set: Calendly fills the pop-up (it shows the event and Ben's name itself) */
+.cal-dlg.cal-live{width:min(780px,calc(100vw - 48px));height:min(780px,calc(100vh - 48px))}
+.cal-dlg.cal-live .cal-in{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+.cal-dlg.cal-live .cal-side{display:none}
+.cal-dlg.cal-live .cal-main{padding:0}
+.cal-dlg.cal-live .cal-bar{grid-column:1;border-top:1px solid rgba(21,26,30,.12)}
+@media (max-width:700px){.cal-dlg.cal-live{width:100vw;height:100dvh}.cal-dlg.cal-live .cal-in{grid-template-rows:minmax(0,1fr) auto}.cal-dlg.cal-live .cal-main{margin-top:60px;border-top:1px solid rgba(21,26,30,.12)}}
 </style>
 </head>
 <body>
@@ -1170,14 +1177,14 @@ button,.open{touch-action:manipulation}
 // Calendly: every [data-cal] button opens the booking pop-up. Set calLink to Benjamin's Calendly event link
 // (e.g. https://calendly.com/<name>/<event>); while it is empty the pop-up shows a placeholder.
 (function(){
-  var calLink='';
+  var calLink='https://calendly.com/benjamin-clarkeprojects/30min';
   var calDlg=document.getElementById('cal-dlg');
   if(!calDlg||!calDlg.showModal)return;
   var calMain=document.getElementById('cal-main'), calBack=null;
   var calOpen=function(src){calBack=src;
     if(calLink&&!calMain.querySelector('iframe')){var fr=document.createElement('iframe');fr.className='cal-frame';fr.title=document.getElementById('cal-h').textContent+' (Calendly)';
       fr.src=calLink+(calLink.indexOf('?')<0?'?':'&')+'embed_domain='+encodeURIComponent(location.hostname)+'&embed_type=Inline&hide_gdpr_banner=1&background_color=ffffff&text_color=151a1e&primary_color=151a1e';
-      calMain.innerHTML='';calMain.appendChild(fr);}
+      calMain.innerHTML='';calMain.appendChild(fr);calDlg.classList.add('cal-live');}
     calDlg.showModal();};
   document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-cal]');if(t){e.preventDefault();calOpen(t);}});
   [].forEach.call(calDlg.querySelectorAll('[data-cal-close]'),function(b){b.addEventListener('click',function(){calDlg.close();});});
