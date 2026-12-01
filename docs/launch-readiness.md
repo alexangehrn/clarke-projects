@@ -1,6 +1,6 @@
 # Clarke Projects: launch readiness review
 
-Reviewed 1 November 2026. Scope: `option-5b-scroll`, `option-5h-scroll` … `option-5k-scroll` (5A, 5C–5G archived 9 Nov 2026) (added 2 Nov 2026: 5F, a copy of 5C with all works on one wall; 5G, a copy of 5E with a "See Gallery" wall in the text column; 9 Nov 2026: 5H, 5B revised with Ben’s feedback, see §5b; 5I–5K, variations of 5H; a Calendly booking button in each), the contact function (`api/enquiry.js`), deployment configuration, and the new `/privacy/`, `/accessibility/` and `404.html`. One option will become the home page of www.clarkeprojects.com. This file is internal (excluded from deployments by `.vercelignore`).
+Reviewed 1 November 2026. Scope: `option-5b-scroll`, `option-5h-scroll` … `option-5l-scroll` (5A, 5C–5G archived 9 Nov 2026; 5L added 1 Dec 2026 from Ben’s choices) (added 2 Nov 2026: 5F, a copy of 5C with all works on one wall; 5G, a copy of 5E with a "See Gallery" wall in the text column; 9 Nov 2026: 5H, 5B revised with Ben’s feedback, see §5b; 5I–5K, variations of 5H; a Calendly booking button in each), the contact function (`api/enquiry.js`), deployment configuration, and the new `/privacy/`, `/accessibility/` and `404.html`. One option will become the home page of www.clarkeprojects.com. This file is internal (excluded from deployments by `.vercelignore`).
 
 Status keys: **Done** = implemented and verified · **Prod check** = implemented, verify on the live domain · **Owner** = requires owner information · **Review** = requires external/legal review · **N/A** = not applicable.
 
@@ -16,6 +16,12 @@ Status keys: **Done** = implemented and verified · **Prod check** = implemented
 | B6 | Images | Done 2 Nov 2026 (§5). Still open: a larger Deana Lawson image from Ben (only 544×776 exists) | Owner (Lawson) |
 | B7 | Email sender domain | Verify clarkeprojects.com in Resend (DNS at Squarespace, needs Ben's login), set `ENQUIRY_FROM` to an @clarkeprojects.com address and `ENQUIRY_TO` to Ben; add SPF/DKIM (Resend's records) and a DMARC record. The domain has **no SPF and no DMARC today** (checked by DNS lookup); Google Workspace mail benefits from both too | Owner |
 | B8 | Calendly booking | Ben sends the link to his “complimentary consultation” event; set `calLink` in the chosen page (last script) and test a booking on the live domain. Check Calendly’s terms/data processing terms for his plan, set the privacy policy effective date, and confirm the Calendly event asks only for what is needed | Owner |
+
+### Update 1 Dec 2026 (Ben’s reply)
+- **Permissions (B5):** Ben reports the green light from galleries and artists for all images (works are editioned and credited by artist and title; a courtesy line is optional). Keep his written confirmations on file.
+- **Favicon:** switched back to the CP monogram (`favicon.svg`/`.ico`, `favicon-192.png`, `apple-touch-icon.png`), so the Siskind licence no longer affects the icon. The Siskind still appears only in 5B.
+- **Calendly (B8):** Ben added Alexandra as admin on his paid plan. Still to do: accept the invite, create or pick the “Complimentary consultation” event (name and email only), set `calLink` in the chosen page. 5L already passes the site colours to Calendly (white background, ink text and buttons).
+- **Waiting for Ben’s updated files:** new dates and amended titles in the file names, and a smaller home selection. They are not in `assets/images to use/` yet; when they are, rebuild the images and captions.
 
 ## 2. What changed in this review and why
 
