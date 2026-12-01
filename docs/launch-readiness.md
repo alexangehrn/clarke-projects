@@ -22,7 +22,8 @@ Status keys: **Done** = implemented and verified · **Prod check** = implemented
 - **Favicon:** switched back to the CP monogram (`favicon.svg`/`.ico`, `favicon-192.png`, `apple-touch-icon.png`), so the Siskind licence no longer affects the icon. The Siskind still appears only in 5B.
 - **Calendly (B8), 1 Dec 2026:** link set in all options: https://calendly.com/benjamin-clarkeprojects/30min (“30 Minute Consultation for Prospective Clients”, Zoom, name + email + 1 question, no payment). The pop-up shows Calendly full width once the link is set; tested locally with the site’s CSP (no errors). Still to do: test a real booking on the live domain; optionally hide the “Powered by Calendly” ribbon (Calendly → Branding, paid plan); the privacy policy now names Zoom too.
 - **Calendly (B8):** Ben added Alexandra as admin on his paid plan. Still to do: accept the invite, create or pick the “Complimentary consultation” event (name and email only), set `calLink` in the chosen page. 5L already passes the site colours to Calendly (white background, ink text and buttons).
-- **Waiting for Ben’s updated files:** new dates and amended titles in the file names, and a smaller home selection. They are not in `assets/images to use/` yet; when they are, rebuild the images and captions.
+- **Home selection (1 Dec 2026):** Ben’s smaller selection is in: Menchelli, Frazier installation, PaJaMa, Giorno, Tillmans (John Donne / Agave), Shotz installation (his earlier numbering kept as the order). Braun, the Graham installation and Sugimoto are no longer on the home page (their files stay for the archive). The home images are now larger on desktop, capped at 640px high because Tillmans exists only at 700px.
+- **Still waiting:** the renamed Portfolio files with Ben’s new dates and amended titles (captions come from the file names).
 
 ## 2. What changed in this review and why
 
