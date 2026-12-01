@@ -203,6 +203,15 @@ Not tested / still to do: a screen reader pass (VoiceOver on macOS and iOS: menu
 
 **Monitoring (no analytics):** Resend dashboard (delivery failures, bounces); Vercel → Logs for `Enquiry form:` errors; a monthly test enquiry. Domain renewal at Squarespace (auto-renew on); TLS certificates renew automatically at Vercel.
 
+
+### Domain switch records (prepared 1 Dec 2026, NOT applied yet)
+Both domains are added in Vercel (Production; `clarkeprojects.com` 308 → `www.clarkeprojects.com`), showing "Invalid Configuration" until switch day. Use the **DNS Records** method, never Vercel's nameservers (moving DNS would drop the Google Workspace mail and Resend records).
+On switch day, in Squarespace → DNS Settings:
+1. Delete the Squarespace Defaults web records only (the `@` A records and the `www` CNAME to Squarespace). Keep Google Workspace MX/TXT, Resend and `_dmarc` records.
+2. Add A `@` → `216.198.79.1`.
+3. Add CNAME `www` → `fd265874f4a8edd4.vercel-dns-017.com`.
+4. Wait for both domains to show "Valid Configuration" in Vercel (SSL is issued automatically).
+
 ## 8. Recommendation
 
 **Engineering: ready with non-blocking follow-ups** for the options as a review site, and for launch once the image changes (§5) are made.
