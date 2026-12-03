@@ -1,7 +1,42 @@
 # Clarke Projects
-# Search engines and AI search/assistant crawlers are welcome.
-# AI model training: no preference set yet. To opt out of training only (search stays unaffected),
-# add groups for GPTBot, ClaudeBot, Google-Extended and Applebot-Extended with "Disallow: /".
+# Search engines are welcome. AI model training is not permitted (opted out 3 Dec 2026, at Benjamin Clarke's request):
+# the crawlers below collect content to train AI models and are asked to stay away from the whole site.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
 User-agent: *
 Allow: /
 Disallow: /api/
